@@ -11,16 +11,6 @@
   color-scheme: dark;
   box-sizing: border-box;
 }
-:root[data-theme="light"] {
-  --bg: #ffffff;
-  --ink: #1f3a18;
-  --mute: #4d6a57;
-  --accent: #338636;
-  --accent2: #41d54b;
-  --card: #ffffff;
-  --line: rgba(50, 88, 39, 0.25);
-  color-scheme: light;
-}
 *,
 *::before,
 *::after {
@@ -328,21 +318,6 @@ header nav a.on {
 .cta:hover {
   background: var(--accent);
   color: #06130a;
-}
-#theme {
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--line);
-  background: none;
-  color: var(--ink);
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 17px;
-  line-height: 1;
-}
-#theme:hover {
-  border-color: var(--accent);
-  color: var(--accent);
 }
 main {
   position: relative;

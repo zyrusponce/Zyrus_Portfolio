@@ -1,12 +1,5 @@
 (function () {
   const $ = (s) => document.querySelector(s);
-  const root = document.documentElement;
-  $("#theme").onclick = () => {
-    root.dataset.theme = isDark() ? "light" : "dark";
-  };
-  function isDark() {
-    return root.dataset.theme !== "light";
-  }
 
   /* ---------- Smoke: fluid sim (cursor moves the air) with a 2D fallback ---------- */
   const sc = $("#smoke"),
@@ -101,11 +94,10 @@ float n1=fbm(p+vec2(tm*.12,-tm*.08));float n2=fbm(p*2.3+vec2(-tm*.1,tm*.15)+n1*2
 float pat=smoothstep(.36,.78,n1*.6+n2*.5);float m=1.-smoothstep(0.,.45,vUv.y);
 o=vec4(texture(uS,vUv).r+pat*m*2.*dt,0.,0.,1.);}`,
         ),
-        show: prog(`uniform sampler2D uD;uniform float dk;
-void main(){float a=1.-exp(-texture(uD,vUv).r*.8);vec3 col;
-if(dk>.5){vec3 bg=vec3(.027,.078,.05),lo=vec3(.09,.32,.21),hi=vec3(.62,.82,.72);
-col=mix(bg,lo,smoothstep(0.,.5,a));col=mix(col,hi,smoothstep(.5,1.,a)*.55);}
-else{col=mix(vec3(1.),vec3(.36,.6,.46),a*.5);}
+        show: prog(`uniform sampler2D uD;
+void main(){float a=1.-exp(-texture(uD,vUv).r*.8);
+vec3 bg=vec3(.027,.078,.05),lo=vec3(.09,.32,.21),hi=vec3(.62,.82,.72);
+vec3 col=mix(bg,lo,smoothstep(0.,.5,a));col=mix(col,hi,smoothstep(.5,1.,a)*.55);
 o=vec4(col,1.);}`),
       };
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -371,7 +363,6 @@ o=vec4(col,1.);}`),
         step(dt, now / 1000, pt);
         use(P.show);
         ut("uD", dye.read, 0);
-        u1("dk", isDark() ? 1 : 0);
         blit(null);
         requestAnimationFrame(smokeLoop);
       }
@@ -427,8 +418,7 @@ o=vec4(col,1.);}`),
       t += 0.016;
       x.setTransform(Q, 0, 0, Q, 0, 0);
       x.clearRect(0, 0, W, H);
-      const dk = isDark(),
-        c = dk ? "120,190,150" : "50,88,39";
+      const c = "120,190,150";
       for (let i = 0; i < B.length; i++) {
         const b = B[i];
         b.vx += Math.sin(t * b.sp + b.ph + b.y * 0.005) * 0.012;
@@ -453,10 +443,7 @@ o=vec4(col,1.);}`),
         }
         if (b.x < -b.r) b.x = W + b.r;
         else if (b.x > W + b.r) b.x = -b.r;
-        const al =
-          b.a *
-          (dk ? 1.25 : 0.9) *
-          (0.2 + 0.8 * Math.min(1, Math.max(0, b.y / H)));
+        const al = b.a * 1.25 * (0.2 + 0.8 * Math.min(1, Math.max(0, b.y / H)));
         const g = x.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
         g.addColorStop(0, "rgba(" + c + "," + al + ")");
         g.addColorStop(1, "rgba(" + c + ",0)");
