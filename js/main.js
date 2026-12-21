@@ -765,11 +765,11 @@ o=vec4(col,1.);}`),
   sC = sT;
   pkick();
   const plan = {
-    hero: ".tag,h1,p,.btns",
+    hero: ".tag,h1,p,.chips,.btns",
     about: ".tag,h2,p,.acard",
     projects: ".tag,h2,.item",
     certs: ".tag,h2,p,.cert,.btns",
-    contact: ".tag,h2,p,.ct,footer",
+    contact: ".tag,h2,p,.avail,.ct,footer",
   };
   const rio = new IntersectionObserver(
     (es) => {

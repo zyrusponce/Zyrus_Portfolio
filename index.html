@@ -9,7 +9,7 @@
     <title>Zyrus E. Ponce — Portfolio</title>
     <meta
       name="claude:search"
-      content="Personal portfolio of Zyrus E. Ponce, an IT student from Hagonoy, Bulacan. Drag the hanging lanyard ID card, and wander the page with a smoke trail that follows the cursor. Lists projects, GitHub and e-certificates. Green and white theme, similar to interactive 3D badge portfolios."
+      content="Personal portfolio of Zyrus E. Ponce, an IT student and web developer from Hagonoy, Bulacan, who explores web development, AI and creative technology. Drag the hanging lanyard ID card, move the cursor through a smoky green background, and browse projects, skills and certificates. Open to freelance projects and collaborations."
     />
     <script src="js/init.js"></script>
     <link rel="stylesheet" href="css/style.css" />
@@ -57,24 +57,26 @@
 
     <main>
       <section id="hero">
-        <div class="tag">Portfolio 2026</div>
-        <h1>Hi, I’m <span>Zyrus</span> Ponce.</h1>
+        <div class="tag">Personal portfolio</div>
+        <h1>Hi, I’m <span>Zyrus.</span></h1>
         <p>
-          A 19-year-old IT student from Abulalas, Hagonoy, Bulacan. I love
-          learning new technologies and sharpening my skills in programming and
-          web development.
+          A developer, creative thinker, and technology enthusiast exploring the
+          intersection of web development and emerging technologies.
         </p>
-        <div class="btns">
-          <a class="btn fill" href="#projects">See my projects</a
-          ><a
-            class="btn"
-            href="https://github.com/zyrusponce"
-            target="_blank"
-            rel="noopener"
-            >GitHub</a
-          >
+        <p>
+          I enjoy turning ideas into functional digital experiences,
+          experimenting with new technologies, and building projects that make a
+          difference.
+        </p>
+        <div class="chips">
+          <span>Web Development</span><span>AI &amp; Technology</span
+          ><span>Creative Development</span>
         </div>
-        <p style="font-size: 14px; margin-top: 26px">
+        <div class="btns">
+          <a class="btn fill" href="#projects">Explore my work</a
+          ><a class="btn" href="#contact">Get in touch</a>
+        </div>
+        <p class="hint">
           Tip: grab the ID card and swing it. Move your cursor to stir the
           smoke.
         </p>
@@ -121,11 +123,35 @@
               </li>
             </ul>
           </article>
-          <article class="acard">
+          <article class="acard skills">
             <h3>Skills</h3>
-            <div class="chips">
-              <span>Vibe Coding</span><span>Problem-solving</span
-              ><span>Communication</span><span>Web Development</span>
+            <div class="skillgrid">
+              <div>
+                <h4>Web</h4>
+                <div class="chips">
+                  <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+              </div>
+              <div>
+                <h4>Tools &amp; hosting</h4>
+                <div class="chips">
+                  <span>Git &amp; GitHub</span><span>Vercel</span
+                  ><span>Cloudflare Workers</span><span>AWS S3</span>
+                </div>
+              </div>
+              <div>
+                <h4>Approach</h4>
+                <div class="chips">
+                  <span>Vibe Coding</span><span>Problem-solving</span
+                  ><span>Communication</span>
+                </div>
+              </div>
+              <div>
+                <h4>Exploring</h4>
+                <div class="chips">
+                  <span>AI integration</span><span>Machine learning</span>
+                </div>
+              </div>
             </div>
           </article>
           <article class="acard">
@@ -166,15 +192,29 @@
                 loading="lazy"
               />
             </div>
-            <small>Live on Cloudflare Workers</small>
+            <small>Web app · Cloudflare Workers</small>
             <h3>VerifyIT</h3>
-            <p>
-              An interactive site that teaches how to spot misinformation, with
-              lessons, an investigation lab, quizzes and a verification toolkit.
-              ↗
-            </p></a
-          >
-          <a
+            <p class="pd">
+              An interactive learning site that helps people recognize
+              misinformation and think before they share.
+            </p>
+            <ul class="feat">
+              <li>
+                Lessons, an investigation lab, quizzes and a verification
+                toolkit
+              </li>
+              <li>8 lessons, 6 investigation cases and 60 quiz questions</li>
+              <li>
+                Fictional cases that teach warning signs like image history and
+                urgent wording
+              </li>
+            </ul>
+            <div class="ptags">
+              <span>Education</span><span>Media literacy</span
+              ><span>Interactive</span>
+            </div>
+            <span class="visit">Visit live site ↗</span></a
+          ><a
             class="item pro"
             href="https://hhfg-two.vercel.app/"
             target="_blank"
@@ -187,15 +227,22 @@
                 loading="lazy"
               />
             </div>
-            <small>Live on Vercel</small>
+            <small>Community website · Vercel</small>
             <h3>HHFG</h3>
-            <p>
-              Website for Hiyas ng Hagonoy Folkloric Group, a community dance
-              company founded in 1998, with events, members, a gallery and
-              booking. ↗
-            </p></a
-          >
-          <a
+            <p class="pd">
+              A website for Hiyas ng Hagonoy Folkloric Group, a community dance
+              company founded in Hagonoy in 1998.
+            </p>
+            <ul class="feat">
+              <li>Home, About, Members, Events, Gallery and Contact pages</li>
+              <li>Upcoming events and an “Invite us to perform” option</li>
+              <li>An admin login for the group</li>
+            </ul>
+            <div class="ptags">
+              <span>Community</span><span>Events</span><span>Gallery</span>
+            </div>
+            <span class="visit">Visit live site ↗</span></a
+          ><a
             class="item"
             href="https://github.com/zyrusponce"
             target="_blank"
@@ -268,7 +315,12 @@
       <section id="contact">
         <div class="tag">Contact</div>
         <h2>Let’s connect</h2>
-        <p>Reach out through any of these. I’d love to hear from you.</p>
+        <p>
+          Have an idea or want to collaborate? Reach out through any of these.
+        </p>
+        <div class="avail">
+          <span class="dot"></span>Open to freelance projects and collaborations
+        </div>
         <div class="contacts">
           <a class="ct" href="mailto:zyrusponce02@gmail.com"
             ><i
