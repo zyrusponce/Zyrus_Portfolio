@@ -703,6 +703,15 @@ footer {
   font-size: 14px;
   margin-top: 26px;
 }
+#projects .inner {
+  max-width: 960px;
+}
+#projects .grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+#projects .grid > .item:not(.pro) {
+  grid-column: 1 / -1;
+}
 .item.pro .pd {
   font-size: 15px;
 }
@@ -825,6 +834,11 @@ footer {
   }
   100% {
     box-shadow: 0 0 0 0 rgba(65, 213, 75, 0);
+  }
+}
+@media (max-width: 820px) {
+  #projects .grid {
+    grid-template-columns: 1fr;
   }
 }
 @media (prefers-reduced-motion: reduce) {
