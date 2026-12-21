@@ -704,7 +704,7 @@ footer {
   margin-top: 26px;
 }
 #projects .inner {
-  max-width: 960px;
+  max-width: 1120px;
 }
 #projects .grid {
   grid-template-columns: repeat(2, 1fr);
